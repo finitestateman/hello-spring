@@ -2,17 +2,16 @@ package hello.hellospring
 
 import hello.hellospring.domain.Member
 import hello.hellospring.repository.MemoryMemberRepository
-import org.assertj.core.api.Assertions.*
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import java.lang.IllegalStateException
 
-class MemberServiceTest() {
+class MemberServiceTest {
 
-    lateinit var memberService: MemberService;
-    lateinit var memberRepository: MemoryMemberRepository;
+    lateinit var memberService: MemberService
+    lateinit var memberRepository: MemoryMemberRepository
 
     @BeforeEach
     fun beforeEach() {
@@ -28,7 +27,6 @@ class MemberServiceTest() {
 
         // given
         val member = Member("hello")
-
 
         // when
         val saveId = memberService.join(member)
@@ -46,7 +44,7 @@ class MemberServiceTest() {
         val member1 = Member("spring")
         val member2 = Member("spring")
 
-        val findMembers = memberService.findMembers()
+        memberService.findMembers()
 
         // when
         memberService.join(member1)
@@ -64,15 +62,5 @@ class MemberServiceTest() {
         // then
         assertThat(e.message).isEqualTo("이미 존재하는 회원입니다.")
 
-
     }
-
-    @Test
-    fun findMembers() {
-    }
-
-    @Test
-    fun findOne() {
-    }
-
 }
