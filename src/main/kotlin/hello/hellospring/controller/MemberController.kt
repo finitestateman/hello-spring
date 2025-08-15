@@ -3,6 +3,7 @@ package hello.hellospring.controller
 import hello.hellospring.MemberService
 import hello.hellospring.domain.Member
 import org.springframework.stereotype.Controller
+import org.springframework.ui.Model
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PostMapping
 
@@ -18,6 +19,13 @@ class MemberController(private val memberService: MemberService) {
         memberService.join(member)
 
         return "redirect:/"
+    }
+
+    @GetMapping("/members")
+    fun list(model: Model): String {
+        val members = memberService.findMembers()
+        model.addAttribute("members", members)
+        return "members/memberList"
     }
 
 
