@@ -2,6 +2,7 @@ package hello.hellospring
 
 import hello.hellospring.domain.Member
 import hello.hellospring.repository.MemberRepository
+import hello.hellospring.repository.MemoryMemberRepository
 
 class MemberService(private val memberRepository: MemberRepository) {
 
