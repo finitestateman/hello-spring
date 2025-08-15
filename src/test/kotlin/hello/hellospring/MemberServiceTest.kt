@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import java.lang.IllegalStateException
 
-class MemberServiceTest {
+class MemberServiceTest() {
 
     lateinit var memberService: MemberService;
     lateinit var memberRepository: MemoryMemberRepository;
