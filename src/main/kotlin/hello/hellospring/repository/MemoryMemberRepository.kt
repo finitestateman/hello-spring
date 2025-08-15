@@ -10,7 +10,7 @@ class MemoryMemberRepository : MemberRepository {
     }
 
     override fun save(member: Member): Member {
-        member.id = ++sequence;
+        member.id = ++sequence
         store[member.id] = member
         return member
     }
@@ -20,7 +20,7 @@ class MemoryMemberRepository : MemberRepository {
     }
 
     override fun findByName(name: String): Member? {
-        return store.values.firstOrNull() { it.name == name }
+        return store.values.firstOrNull { it.name == name }
     }
 
     override fun findAll(): List<Member> {

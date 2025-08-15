@@ -3,7 +3,6 @@ package hello.hellospring.repository
 import hello.hellospring.domain.Member
 import java.sql.SQLException
 import java.sql.Statement
-import java.util.Collections
 import javax.sql.DataSource
 
 class JdbcMemberRepository(private val dataSource: DataSource) : MemberRepository {

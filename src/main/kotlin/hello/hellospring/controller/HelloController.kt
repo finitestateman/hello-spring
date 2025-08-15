@@ -25,7 +25,7 @@ class HelloController {
     // ResponseBody를 붙이면 템플릿이 아니라 리턴문자열 그대로를 리턴한다
     @ResponseBody
     fun helloString(@RequestParam("name") name: String): String {
-        return "hello $name";
+        return "hello $name"
     }
 
 
