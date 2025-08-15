@@ -32,7 +32,7 @@ class MemberServiceTest {
         val saveId = memberService.join(member)
 
         // then
-        val findMember = memberService.findOne(saveId)!!
+        val findMember = memberService.findOne(saveId!!)!!
         assertThat(member.name).isEqualTo(findMember.name)
 
     }

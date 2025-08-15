@@ -10,8 +10,9 @@ class MemoryMemberRepository : MemberRepository {
     }
 
     override fun save(member: Member): Member {
-        member.id = ++sequence
-        store[member.id] = member
+        val id = ++sequence
+        member.id = id
+        store[id] = member
         return member
     }
 

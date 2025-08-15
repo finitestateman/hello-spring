@@ -1,7 +1,7 @@
 package hello.hellospring.repository
 
 import hello.hellospring.domain.Member
-import org.assertj.core.api.Assertions.*
+import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Test
 
@@ -10,7 +10,7 @@ class MemoryMemberRepositoryTest {
     val repository = MemoryMemberRepository()
 
     @AfterEach
-    fun afterEach(): Unit {
+    fun afterEach() {
         repository.clearStore()
     }
 
@@ -20,7 +20,7 @@ class MemoryMemberRepositoryTest {
 
         repository.save(member)
 
-        val result = repository.findById(member.id)
+        val result = repository.findById(member.id!!)
         assertThat(member).isEqualTo(result)
     }
 

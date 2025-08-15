@@ -17,6 +17,7 @@ class MemberServiceIntegrationTest @Autowired constructor(
 ) {
 
     @Test
+//    @Commit
     fun join() {
 
         // given
@@ -26,7 +27,7 @@ class MemberServiceIntegrationTest @Autowired constructor(
         val saveId = memberService.join(member)
 
         // then
-        val findMember = memberService.findOne(saveId)!!
+        val findMember = memberService.findOne(saveId!!)!!
         assertThat(member.name).isEqualTo(findMember.name)
 
     }
