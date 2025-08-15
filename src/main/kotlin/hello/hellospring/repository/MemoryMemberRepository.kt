@@ -26,4 +26,8 @@ class MemoryMemberRepository : MemberRepository {
     override fun findAll(): List<Member> {
         return store.values.toList()
     }
+
+    fun clearStore() {
+        store.clear()
+    }
 }
