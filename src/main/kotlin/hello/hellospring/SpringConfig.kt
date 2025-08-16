@@ -1,16 +1,15 @@
 package hello.hellospring
 
-import hello.hellospring.repository.JpaMemberRepository
-import jakarta.persistence.EntityManager
+import hello.hellospring.repository.MemberRepository
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 
 @Configuration
-class SpringConfig(private val em: EntityManager) {
+class SpringConfig(private val memberRepository: MemberRepository) {
 
     @Bean
-    fun memberService() = MemberService(this.memberRepository())
-    
-    @Bean
-    fun memberRepository() = JpaMemberRepository(em)
+    fun memberService() = MemberService(memberRepository)
+
+//    @Bean
+//    fun memberRepository() = JpaMemberRepository(em)
 }
