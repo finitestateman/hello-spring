@@ -12,4 +12,7 @@ class SpringConfig(private val memberRepository: MemberRepository) {
 
 //    @Bean
 //    fun memberRepository() = JpaMemberRepository(em)
+
+//    @Bean
+//    fun timeTraceAop()= TimeTraceAop()
 }
